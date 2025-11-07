@@ -35,7 +35,7 @@ public class UsuarioDAO {
         try {
 
             //1 passo - criar SQL
-            String sql = "select * from tbusuarios where login = ? and senha = md5(?)";
+            String sql = "select * from tbusuarios where login = ? and senha = (?)";
             PreparedStatement stmt;
             stmt = conexao.prepareStatement(sql);
             stmt.setString(1, usuario);
@@ -49,14 +49,14 @@ public class UsuarioDAO {
                 if (perfil.equals("admin")) {
                     TelaPrincipal tela = new TelaPrincipal();
                     tela.setVisible(true);
-                    TelaPrincipal.jMnItmUsuario.setEnabled(true);
-                    TelaPrincipal.jMnRelatorio.setEnabled(true);
-                    TelaPrincipal.jLblUsuario.setText(rs.getString(2));
-                    TelaPrincipal.jLblUsuario.setForeground(Color.RED);
+                    tela.jMnItmUsuario.setEnabled(true);
+                    tela.jMnRelatorio.setEnabled(true);
+                    tela.jLblUsuario.setText(rs.getString(2));
+                    tela.jLblUsuario.setForeground(Color.RED);
                 } else {
                     TelaPrincipal tela = new TelaPrincipal();
                     tela.setVisible(true);
-                    TelaPrincipal.jLblUsuario.setText(rs.getString(2));
+                    tela.jLblUsuario.setText(rs.getString(2));
                 }
             } else {
                 //Dados incorretos
@@ -82,17 +82,18 @@ public class UsuarioDAO {
             String sql = "insert into tbusuarios(iduser, usuario, fone, login, senha, perfil) values(?,?,?,?,md5(?),?)";
             //2 passo o conectar o banco de dados e organizar o comando sql
             conexao = ModuloConexao.conectar();
-            try (PreparedStatement stmt = conexao.prepareStatement(sql)) {
-                stmt.setInt(1, obj.getIdUser());
-                stmt.setString(2, obj.getUsuario());
-                stmt.setString(3, obj.getFone());
-                stmt.setString(4, obj.getLogin());
-                stmt.setString(5, obj.getSenha());
-                stmt.setString(6, obj.getPerfil());
-                //3 passo - executar o comando sql
-                stmt.execute();
-                //  System.out.println(stmt);
-            }
+            PreparedStatement stmt = conexao.prepareStatement(sql);
+            stmt.setInt(1, obj.getIdUser());
+            stmt.setString(2, obj.getUsuario());
+            stmt.setString(3, obj.getFone());
+            stmt.setString(4, obj.getLogin());
+            stmt.setString(5, obj.getSenha());
+            stmt.setString(6, obj.getPerfil());
+
+            //3 passo - executar o comando sql
+            stmt.execute();
+            //  System.out.println(stmt);
+            stmt.close();
             JOptionPane.showMessageDialog(null, "Usuário cadastrado com sucesso!!");
 
         } catch (SQLIntegrityConstraintViolationException e1) {

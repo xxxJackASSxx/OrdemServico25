@@ -3,7 +3,6 @@ package jdbc;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.SQLException;
 import javax.swing.JOptionPane;
 
 
@@ -33,7 +32,7 @@ public class ModuloConexao {
 //            System.out.println(conexao);
             return conexao;
             
-        } catch (ClassNotFoundException | SQLException e) {
+        } catch (Exception e) {
             //a lihna abaixo server de apoio para esclarecer o erro
 //            JOptionPane.showMessageDialog(null,"OPS!!! - Algo de errado aconteceu!!"+e);
 //            System.out.println(e);
@@ -46,7 +45,7 @@ public class ModuloConexao {
         java.sql.Connection conexao = null;
         try {
             conexao.close();
-        } catch (SQLException e) {
+        } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e);
         }
 

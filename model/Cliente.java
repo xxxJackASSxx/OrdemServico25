@@ -19,7 +19,7 @@ public class Cliente {
         
     };
     
-    public Cliente(int id, String nome, String endereco, String fone, String email) {
+    public Cliente(int id, String nome, String endereco,String fone, String email){
         this.nome = nome;
         this.endereco = endereco;
         this.fone = fone;
@@ -68,8 +68,8 @@ public class Cliente {
 
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = 23 * hash + this.id;
+        int hash = 5;
+        hash = 61 * hash + this.id;
         return hash;
     }
 
@@ -89,3 +89,4 @@ public class Cliente {
     }
     
 }
+

@@ -156,9 +156,6 @@ public class TelaLogin extends javax.swing.JFrame {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 jBtnLoginKeyPressed(evt);
             }
-            public void keyTyped(java.awt.event.KeyEvent evt) {
-                jBtnLoginKeyTyped(evt);
-            }
         });
 
         jLblStatus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icones/dberror.png"))); // NOI18N
@@ -253,10 +250,6 @@ public class TelaLogin extends javax.swing.JFrame {
             
         }
     }//GEN-LAST:event_jBtnLoginKeyPressed
-
-    private void jBtnLoginKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jBtnLoginKeyTyped
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jBtnLoginKeyTyped
 
     /**
      * @param args the command line arguments
